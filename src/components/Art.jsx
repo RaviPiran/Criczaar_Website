@@ -358,3 +358,96 @@ export function SocialIcon({ name, size = 18 }) {
       return null;
   }
 }
+
+/* Crisp SVG vector CRICZAAR logo (crest or compact horizontal lockup) */
+export function CriczaarLogo({ className = '', variant = 'crest' }) {
+  const id = useId();
+  if (variant === 'compact') {
+    return (
+      <svg className={className} viewBox="0 0 210 48" fill="none" role="img" aria-label="CRICZAAR">
+        <defs>
+          <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFE59E" />
+            <stop offset="50%" stopColor="#F5A623" />
+            <stop offset="100%" stopColor="#C97808" />
+          </linearGradient>
+          <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#CBD5E1" />
+          </linearGradient>
+          <linearGradient id={`${id}-sh`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#131E3A" />
+            <stop offset="100%" stopColor="#070B16" />
+          </linearGradient>
+        </defs>
+        <path d="M8 7 L24 3 L40 7 L40 24 C40 35 32 42 24 45 C16 42 8 35 8 24 Z" fill={`url(#${id}-sh)`} stroke={`url(#${id}-g)`} strokeWidth="2" strokeLinejoin="round" />
+        <g transform="rotate(-32 24 22)">
+          <rect x="17" y="14" width="14" height="7" rx="2" fill={`url(#${id}-g)`} />
+          <rect x="20.5" y="14" width="7" height="7" fill="#0F172A" opacity="0.85" />
+          <rect x="22.5" y="21" width="3" height="13" rx="1.5" fill={`url(#${id}-g)`} />
+        </g>
+        <circle cx="15" cy="18" r="3.2" fill="#E11D48" />
+        <path d="M31 14 V24 M34 14 V24" stroke={`url(#${id}-g)`} strokeWidth="1.6" strokeLinecap="round" />
+        <text x="52" y="29" fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif" fontWeight="900" fontSize="24" letterSpacing="1">
+          <tspan fill={`url(#${id}-s)`}>CRIC</tspan><tspan fill={`url(#${id}-g)`}>ZAAR</tspan>
+        </text>
+        <text x="53" y="40" fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif" fontWeight="700" fontSize="7.2" letterSpacing="2.2" fill="#94A3B8">CRICKET AUCTION APP</text>
+      </svg>
+    );
+  }
+  return (
+    <svg className={className} viewBox="0 0 240 200" fill="none" role="img" aria-label="CRICZAAR">
+      <defs>
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFE59E" />
+          <stop offset="50%" stopColor="#F5A623" />
+          <stop offset="100%" stopColor="#C97808" />
+        </linearGradient>
+        <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#CBD5E1" />
+        </linearGradient>
+        <linearGradient id={`${id}-sh`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#131E3A" />
+          <stop offset="100%" stopColor="#070B16" />
+        </linearGradient>
+        <radialGradient id={`${id}-b`} cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#FF5E7E" />
+          <stop offset="55%" stopColor="#BE123C" />
+          <stop offset="100%" stopColor="#6B0A22" />
+        </radialGradient>
+      </defs>
+      <path d="M44 26 L120 12 L196 26 L196 98 C196 146 158 176 120 190 C82 176 44 146 44 98 Z" fill={`url(#${id}-sh)`} stroke={`url(#${id}-g)`} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M51 32 L120 19 L189 32 L189 96 C189 139 154 167 120 180 C86 167 51 139 51 96 Z" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" />
+      <circle cx="80" cy="58" r="14" fill={`url(#${id}-b)`} />
+      <path d="M72 48 C80 55 80 61 72 68" stroke="#FFE8D6" strokeWidth="1.3" strokeDasharray="2 2" strokeLinecap="round" />
+      <path d="M88 48 C80 55 80 61 88 68" stroke="#FFE8D6" strokeWidth="1.3" strokeDasharray="2 2" strokeLinecap="round" />
+      <g stroke={`url(#${id}-g)`} strokeWidth="3" strokeLinecap="round">
+        <line x1="150" y1="45" x2="150" y2="73" />
+        <line x1="158" y1="45" x2="158" y2="73" />
+        <line x1="166" y1="45" x2="166" y2="73" />
+      </g>
+      <line x1="148" y1="43" x2="157" y2="43" stroke="#FFE59E" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="159" y1="43" x2="168" y2="43" stroke="#FFE59E" strokeWidth="2.5" strokeLinecap="round" />
+      <g transform="rotate(-32 120 50)">
+        <rect x="103" y="34" width="34" height="16" rx="4" fill={`url(#${id}-g)`} />
+        <rect x="112" y="34" width="16" height="16" fill="#0F172A" opacity="0.85" />
+        <rect x="100" y="32" width="5" height="20" rx="2.5" fill="#FFE59E" />
+        <rect x="135" y="32" width="5" height="20" rx="2.5" fill="#FFE59E" />
+        <rect x="117" y="50" width="6" height="30" rx="3" fill={`url(#${id}-g)`} />
+      </g>
+      <rect x="94" y="68" width="52" height="7" rx="3.5" fill="#0B1224" stroke={`url(#${id}-g)`} strokeWidth="1.8" />
+      <path d="M12 78 L228 78 L218 126 L120 134 L22 126 Z" fill="#080D19" stroke={`url(#${id}-g)`} strokeWidth="2.5" strokeLinejoin="round" />
+      <text x="120" y="109" textAnchor="middle" fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif" fontWeight="900" fontSize="33" letterSpacing="1.5">
+        <tspan fill={`url(#${id}-s)`}>CRIC</tspan><tspan fill={`url(#${id}-g)`}>ZAAR</tspan>
+      </text>
+      <line x1="42" y1="120" x2="62" y2="120" stroke={`url(#${id}-g)`} strokeWidth="1.5" strokeLinecap="round" />
+      <text x="120" y="123" textAnchor="middle" fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif" fontWeight="700" fontSize="7.5" letterSpacing="2.2" fill="#E2E8F0">CRICKET AUCTION APP</text>
+      <line x1="178" y1="120" x2="198" y2="120" stroke={`url(#${id}-g)`} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M88 158 C95 173 136 174 152 152 C138 166 102 167 93 155 Z" fill={`url(#${id}-g)`} />
+      <circle cx="118" cy="144" r="3.5" fill="#E2E8F0" />
+      <path d="M114 148 L122 149 L126 158 L120 164 L112 162 Z" fill="#E2E8F0" />
+      <line x1="122" y1="149" x2="136" y2="140" stroke="#E2E8F0" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}

@@ -11,6 +11,7 @@ import Pricing from './components/Pricing.jsx';
 import RequestForm from './components/RequestForm.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import FloatingAction from './components/FloatingAction.jsx';
 import { scrollToId } from './utils/format';
 
 function Site() {
@@ -39,6 +40,7 @@ function Site() {
         <Contact />
       </main>
       <Footer onNav={go} onDemo={() => openRequest({ kind: 'demo' })} />
+      <FloatingAction onDemo={() => openRequest({ kind: 'demo' })} onContact={() => go('contact')} />
     </>
   );
 }

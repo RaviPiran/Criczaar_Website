@@ -25,7 +25,7 @@ export default function LiveAuction() {
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Heading id="live-title" title={<>Sit in the <span className="text-gold-grad">auctioneer’s chair</span></>} align="left"
-          sub="This is a working demonstration of the auction screen. Tap a team to place its bid and watch the timer, purse and hammer respond. Sample players and teams are fictional." />
+          sub="Interactive demo: tap any team to bid and watch the timer, purses, and hammer react." />
 
         <Reveal className="mt-12">
           <div ref={ref} className="glass relative overflow-hidden rounded-3xl">
@@ -148,7 +148,7 @@ export default function LiveAuction() {
             )}
           </div>
         </Reveal>
-        <p className="mt-4 text-center text-xs text-mute">Demonstration only. Names, teams and prices are fictional sample data. Points are the auction currency used inside CRICZAAR.</p>
+        <p className="mt-4 text-center text-xs text-mute">Sample demo data only. Points are CRICZAAR’s in-app auction currency.</p>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ export default function Pricing({ onPlan }) {
       </div>
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Heading id="pricing-title" title={<>Pick a plan to <span className="text-spectrum-grad">ask about</span></>}
-          sub="Tell us which plan fits and we will follow up. Request a plan below and your choice is added to the form." />
+          sub="Choose a plan below to pre-fill your inquiry." />
 
         <div className="mx-auto mt-5 flex max-w-2xl items-start gap-3 rounded-2xl border border-gold/35 bg-gold/10 px-4 py-3 text-xs text-gold-soft sm:text-sm">
           <Info size={17} className="mt-0.5 shrink-0" aria-hidden="true" />

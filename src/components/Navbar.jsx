@@ -12,22 +12,24 @@ export default function Navbar({ onNav, onDemo }) {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.3 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const ids = ['home', 'about', 'features', 'how-it-works', 'live-auction', 'pricing', 'request', 'contact'];
+    const map = { 'live-auction': 'how-it-works', request: 'pricing' };
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActive('contact');
+        return;
+      }
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) current = map[id] || id;
+      }
+      setActive(current);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // scroll-spy
-  useEffect(() => {
-    const ids = [...NAV.map((n) => n.id), 'live-auction', 'request'];
-    const map = { 'live-auction': 'how-it-works', request: 'pricing' };
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(map[e.target.id] || e.target.id); }),
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => io.disconnect();
   }, []);
 
   // mobile menu: lock scroll + Escape to close
@@ -40,7 +42,7 @@ export default function Navbar({ onNav, onDemo }) {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
   }, [open]);
 
-  const go = (id) => { setOpen(false); onNav(id); };
+  const go = (id) => { setOpen(false); setActive(id); onNav(id); };
 
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 transition-all duration-300', scrolled || open ? 'border-b border-white/10 bg-navy-950/80 backdrop-blur-xl' : 'border-b border-transparent')}>

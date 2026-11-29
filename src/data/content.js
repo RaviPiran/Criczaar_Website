@@ -29,37 +29,37 @@ export const CONTACT = {
 /* ───────────────────────── Features (all backed by the existing app) ───────── */
 export const FEATURES = [
   { id: 'live', icon: Radio, title: 'Real-Time Live Auction', size: 'lg', accent: 'gold',
-    desc: 'Bids, countdowns, pauses and hammer calls reach every connected screen the moment they happen, over live sockets.' },
+    desc: 'Bids, timers, pauses, and hammer calls sync across every screen in real time.' },
   { id: 'bidding', icon: Gavel, title: 'Intelligent Bidding System', size: 'md', accent: 'volt',
-    desc: 'Set the base price, increment, timer and a per-player cap. Purse checks stop a team bidding what it cannot afford, and bonus-point tiers reward big bids.' },
+    desc: 'Custom base prices, increments, purse guards, and bid bonus tiers.' },
   { id: 'players', icon: Users, title: 'Smart Player Management', size: 'sm', accent: 'volt',
-    desc: 'Add players with photo, club, batting and bowling style and a base price. Edit any time, or print the pool as a PDF logbook.' },
+    desc: 'Manage player profiles, photos, styles, and base prices—or export a PDF logbook.' },
   { id: 'teams', icon: Shield, title: 'Team Management', size: 'sm', accent: 'gold',
-    desc: 'Up to 10 teams per auction, each with a logo, colour, purse and squad slots. Every team gets its own bidding link and code.' },
+    desc: 'Up to 10 teams with custom branding, purses, squad caps, and private bidding links.' },
   { id: 'register', icon: UserPlus, title: 'Player Registration', size: 'sm', accent: 'volt',
-    desc: 'Share one link. Players register with a photo and playing details; you approve or reject, and approved players join the pool.' },
+    desc: 'One shareable link for player sign-ups with one-click pool approval.' },
   { id: 'display', icon: MonitorPlay, title: 'Live Auction Display', size: 'sm', accent: 'gold',
-    desc: 'A projector screen for the hall and a public spectator page with the live bid feed, progress and every team’s remaining purse.' },
+    desc: 'Hall projector view and public spectator feed with live bids and team purses.' },
   { id: 'results', icon: Trophy, title: 'Auction Results', size: 'sm', accent: 'volt',
-    desc: 'Final squads, top sellers and unsold players in one view, with a downloadable squad card for each team.' },
+    desc: 'Instant final squads, top sellers, unsold lists, and downloadable squad cards.' },
   { id: 'tournament', icon: CalendarDays, title: 'Tournament Management', size: 'sm', accent: 'gold',
-    desc: 'Run several auctions inside one tournament, schedule start times, record retentions and send unsold players through a second round.' },
+    desc: 'Run multiple auctions, schedule rounds, track retentions, and re-auction unsold lots.' },
 ];
 
 /* ───────────────────────── How it works ───────────────────────── */
 export const STEPS = [
   { title: 'Create Your Tournament',
-    desc: 'Name it, add a logo, and set the rules once: base price, bid increment, timer, squad size and optional bonus tiers.',
-    points: ['Tournament name and logo', 'Room code to share with your teams', 'Bid bonus tiers you define'] },
+    desc: 'Set your tournament name, logo, base price, increment, timer, and bonus tiers once.',
+    points: ['Name & logo', 'Shareable room code', 'Custom bid bonus tiers'] },
   { title: 'Register Players',
-    desc: 'Add players yourself or send out a registration link. Review each request and approve the ones you want in the pool.',
-    points: ['Self-registration with photo', 'Approve or reject in one click', 'Batting and bowling styles captured'] },
+    desc: 'Add players directly or share a sign-up link and approve entries in one click.',
+    points: ['Self-registration with photo', 'One-click approve or reject', 'Batting & bowling styles'] },
   { title: 'Organize Your Auction',
-    desc: 'Set up teams and purses, record any retentions, then draw the next player on the wheel and open bidding.',
-    points: ['Spin wheel with mystery lots', 'Teams bid from their own link', 'Pause, resume, and a second round for unsold'] },
+    desc: 'Configure team purses, spin the wheel for mystery lots, and open live bidding.',
+    points: ['Spin wheel mystery lots', 'Private team bidding links', 'Pause, resume & second round'] },
   { title: 'Build Your Winning Teams',
-    desc: 'When the hammer falls on the last lot, every squad, price and unsold player is ready to review and share.',
-    points: ['Squads and top sellers', 'Downloadable squad cards', 'Printable player logbook'] },
+    desc: 'Review final squads, top sellers, and share downloadable squad cards instantly.',
+    points: ['Squads & top sellers', 'Downloadable squad cards', 'Printable PDF logbook'] },
 ];
 
 /* ───────────────────────── Counters (facts from the product) ───────────────── */
@@ -67,13 +67,13 @@ export const STATS = [
   { value: 10, suffix: '', label: 'teams per auction' },
   { value: 30, suffix: 's', label: 'default bid timer' },
   { value: 11, suffix: '', label: 'default squad slots' },
-  { value: 4, suffix: '', label: 'live screens: auctioneer, team, projector, spectator' },
+  { value: 4, suffix: '', label: 'live synced screens' },
 ];
 
 /* ───────────────────────── Pricing (PLACEHOLDERS) ───────────────────────────
    Edit freely: names, price text, note and items are all configurable here.
    `tbc: true` marks a line that is a placeholder and not yet a committed offer. */
-export const PRICING_NOTE = 'Placeholder pricing. Plan names, limits and prices are not final and no package is officially on sale yet.';
+export const PRICING_NOTE = 'Placeholder pricing — final packages and rates are coming soon.';
 export const PLANS = [
   { id: 'starter', name: 'Starter', blurb: 'For a single club auction.',
     price: 'XXX', unit: 'per tournament', featured: false,

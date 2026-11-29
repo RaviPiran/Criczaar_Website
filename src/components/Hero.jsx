@@ -81,7 +81,7 @@ export default function Hero({ onExplore, onDemo }) {
 
           <motion.p className="mt-7 max-w-xl text-base leading-relaxed text-mute sm:text-lg"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.7 }}>
-            Transform your cricket tournament into a professional auction experience with intelligent player management, real-time bidding, and seamless tournament organization.
+            Run pro-grade live cricket auctions with real-time bidding, smart purses, and instant squads.
           </motion.p>
 
           <motion.div className="mt-9 flex flex-wrap items-center gap-4"

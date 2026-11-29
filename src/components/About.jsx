@@ -45,13 +45,13 @@ export default function About() {
 
         <div className="space-y-5">
           <Reveal>
-            <p className="text-lg leading-relaxed text-white/95 sm:text-xl">
-              A player auction is the most exciting night of a cricket season, and the hardest to run. Bids get shouted over each other, budgets live on a whiteboard, and someone is always doing sums on a phone.
+            <p className="text-lg font-medium leading-relaxed text-white/95 sm:text-xl">
+              Skip the shouted bids and whiteboard math.
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <p className="text-sm leading-relaxed text-mute sm:text-base">
-              CRICZAAR replaces that with a single live system. You set the rules once, bring players in through registration, and run the auction from one console while teams bid from their own devices. The hall sees a projector screen, supporters follow along on a public page, and every purse and squad stays correct without a calculator.
+              CRICZAAR syncs your auctioneer console, team devices, hall projector, and live spectator feed in real time—keeping every purse and squad accurate automatically.
             </p>
           </Reveal>
 

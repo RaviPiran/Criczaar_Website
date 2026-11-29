@@ -63,7 +63,7 @@ export default function Contact() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volt/50 to-transparent" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div>
-          <Heading id="contact-title" align="left" title="Talk to the CRICZAAR team" sub="Questions before you book a demo? Send a note and we will point you in the right direction." />
+          <Heading id="contact-title" align="left" title="Talk to the CRICZAAR team" sub="Have questions? Drop us a quick message." />
           <Reveal delay={0.1}>
             <ul className="mt-9 space-y-3">
               <Detail icon={Mail} label="Email" value={CONTACT.email} href={`mailto:${CONTACT.email}`} />

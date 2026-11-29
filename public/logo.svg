@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <linearGradient id="cz-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE59E" />
+      <stop offset="50%" stop-color="#F5A623" />
+      <stop offset="100%" stop-color="#C97808" />
+    </linearGradient>
+    <linearGradient id="cz-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="cz-shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131E3A" />
+      <stop offset="100%" stop-color="#070B16" />
+    </linearGradient>
+    <radialGradient id="cz-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF5E7E" />
+      <stop offset="55%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#6B0A22" />
+    </radialGradient>
+  </defs>
+
+  <!-- Shield body -->
+  <path d="M44 26 L120 12 L196 26 L196 98 C196 146 158 176 120 190 C82 176 44 146 44 98 Z"
+        fill="url(#cz-shield)" stroke="url(#cz-gold)" stroke-width="4" stroke-linejoin="round" />
+  <path d="M51 32 L120 19 L189 32 L189 96 C189 139 154 167 120 180 C86 167 51 139 51 96 Z"
+        stroke="rgba(255,255,255,0.1)" stroke-width="1.2" />
+
+  <!-- Cricket ball (left) -->
+  <circle cx="80" cy="58" r="14" fill="url(#cz-ball)" />
+  <path d="M72 48 C80 55 80 61 72 68" stroke="#FFE8D6" stroke-width="1.3" stroke-dasharray="2 2" stroke-linecap="round" />
+  <path d="M88 48 C80 55 80 61 88 68" stroke="#FFE8D6" stroke-width="1.3" stroke-dasharray="2 2" stroke-linecap="round" />
+
+  <!-- Stumps (right) -->
+  <g stroke="url(#cz-gold)" stroke-width="3" stroke-linecap="round">
+    <line x1="150" y1="45" x2="150" y2="73" />
+    <line x1="158" y1="45" x2="158" y2="73" />
+    <line x1="166" y1="45" x2="166" y2="73" />
+  </g>
+  <line x1="148" y1="43" x2="157" y2="43" stroke="#FFE59E" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="159" y1="43" x2="168" y2="43" stroke="#FFE59E" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Auction gavel (center) -->
+  <g transform="rotate(-32 120 50)">
+    <rect x="103" y="34" width="34" height="16" rx="4" fill="url(#cz-gold)" />
+    <rect x="112" y="34" width="16" height="16" fill="#0F172A" opacity="0.85" />
+    <rect x="100" y="32" width="5" height="20" rx="2.5" fill="#FFE59E" />
+    <rect x="135" y="32" width="5" height="20" rx="2.5" fill="#FFE59E" />
+    <rect x="117" y="50" width="6" height="30" rx="3" fill="url(#cz-gold)" />
+  </g>
+  <!-- Sound block -->
+  <rect x="94" y="68" width="52" height="7" rx="3.5" fill="#0B1224" stroke="url(#cz-gold)" stroke-width="1.8" />
+
+  <!-- Banner ribbon -->
+  <path d="M12 78 L228 78 L218 126 L120 134 L22 126 Z"
+        fill="#080D19" stroke="url(#cz-gold)" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- CRICZAAR wordmark -->
+  <text x="120" y="109" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="33" letter-spacing="1.5">
+    <tspan fill="url(#cz-silver)">CRIC</tspan><tspan fill="url(#cz-gold)">ZAAR</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <line x1="42" y1="120" x2="62" y2="120" stroke="url(#cz-gold)" stroke-width="1.5" stroke-linecap="round" />
+  <text x="120" y="123" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="7.5" letter-spacing="2.2" fill="#E2E8F0">CRICKET AUCTION APP</text>
+  <line x1="178" y1="120" x2="198" y2="120" stroke="url(#cz-gold)" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Bottom swoosh & cricketer -->
+  <path d="M88 158 C95 173 136 174 152 152 C138 166 102 167 93 155 Z" fill="url(#cz-gold)" />
+  <circle cx="118" cy="144" r="3.5" fill="#E2E8F0" />
+  <path d="M114 148 L122 149 L126 158 L120 164 L112 162 Z" fill="#E2E8F0" />
+  <line x1="122" y1="149" x2="136" y2="140" stroke="#E2E8F0" stroke-width="2.8" stroke-linecap="round" />
+</svg>

@@ -104,7 +104,7 @@ export default function HowItWorks() {
       <div className="mesh-vivid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
       <PitchContourBg variant="emerald" className="pointer-events-none absolute inset-0 h-full w-full opacity-50" />
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <Heading id="how-title" title={<>From first setup to <span className="text-spectrum-grad">final squad</span></>} sub="Four steps take you from an empty tournament to a finished auction. Pick a step to see what it looks like." />
+        <Heading id="how-title" title={<>From first setup to <span className="text-spectrum-grad">final squad</span></>} sub="Four quick steps from tournament setup to final squad." />
 
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocusCapture={() => setHold(true)} onBlurCapture={() => setHold(false)}>
           <ol className="relative space-y-3" role="tablist" aria-label="Auction steps" aria-orientation="vertical">

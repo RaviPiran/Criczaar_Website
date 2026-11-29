@@ -90,16 +90,16 @@ export default function RequestForm({ prefill, onClearPrefill }) {
   const loading = status === 'loading';
 
   return (
-    <section id="request" className="relative overflow-hidden bg-navy-950 py-24 sm:py-32" aria-labelledby="request-title">
+    <section id="request" className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-navy-950 py-8 sm:py-10" aria-labelledby="request-title">
       <div className="mesh-vivid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <PitchContourBg variant="violet" className="pointer-events-none absolute inset-0 h-full w-full opacity-45" />
       <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
+        <div>
           <Heading id="request-title" align="left" title="Request your tournament auction"
-            sub="Tell us about your tournament and what you need. Most fields take a few seconds." />
-          <Reveal delay={0.15} className="mt-8 space-y-4 text-sm text-mute">
-            <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"><span className="font-bold text-white">This is a demonstration form.</span> Your request is stored in this browser only. It is not sent to a CRICZAAR administrator.</p>
+            sub="Share your tournament details in seconds." />
+          <Reveal delay={0.15} className="mt-5 space-y-3 text-sm text-mute">
+            <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5"><span className="font-bold text-white">Demo form:</span> entries are saved locally in your browser only.</p>
             {prefill && (
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 py-1.5 pl-4 pr-1.5 font-semibold text-gold-soft">
                 {prefill.kind === 'plan' ? `Interested in: ${prefill.plan}` : 'Demo request'}
@@ -110,7 +110,7 @@ export default function RequestForm({ prefill, onClearPrefill }) {
         </div>
 
         <Reveal>
-          <div className="glass relative overflow-hidden rounded-3xl p-6 sm:p-9">
+          <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-7">
             <AnimatePresence mode="wait">
               {status === 'success' && done ? (
                 <motion.div key="ok" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="py-4 text-center" role="status">
@@ -152,34 +152,34 @@ export default function RequestForm({ prefill, onClearPrefill }) {
                 </motion.div>
               ) : (
                 <motion.form key="form" noValidate onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }} aria-busy={loading}>
-                  <p className="mb-6 text-sm text-mute"><span className="text-gold" aria-hidden="true">*</span> marks a required field.</p>
+                  <p className="mb-4 text-xs text-mute"><span className="text-gold" aria-hidden="true">*</span> marks a required field.</p>
 
                   {status === 'error' && (
-                    <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-alarm/50 bg-alarm/10 px-4 py-3 text-sm">
+                    <div role="alert" className="mb-4 flex items-start gap-3 rounded-xl border border-alarm/50 bg-alarm/10 px-4 py-3 text-sm">
                       <AlertTriangle size={18} className="mt-0.5 shrink-0 text-alarm" aria-hidden="true" />
                       <p><span className="font-bold text-alarm">Couldn’t save your request.</span> This browser is blocking local storage. Your answers are still here: allow site storage or try another browser, then submit again.</p>
                     </div>
                   )}
 
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Field id="req-fullName" label="Full name" required error={show('fullName')}><input {...inputProps('fullName', { type: 'text', autoComplete: 'name', placeholder: 'Your full name' })} /></Field>
-                    <Field id="req-organization" label="Organization / club name" required error={show('organization')}><input {...inputProps('organization', { type: 'text', autoComplete: 'organization', placeholder: 'e.g. your club or association' })} /></Field>
-                    <Field id="req-email" label="Email" required error={show('email')}><input {...inputProps('email', { type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'name@example.com' })} /></Field>
-                    <Field id="req-phone" label="Contact number" required error={show('phone')}><input {...inputProps('phone', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+00 000 000 0000' })} /></Field>
-                    <Field id="req-tournament" label="Tournament name" required error={show('tournament')} className="sm:col-span-2"><input {...inputProps('tournament', { type: 'text', placeholder: 'Name of your tournament' })} /></Field>
-                    <Field id="req-teams" label="Number of teams" required error={show('teams')} hint="Between 2 and 10 teams."><input {...inputProps('teams', { type: 'number', min: 2, max: 10, inputMode: 'numeric', placeholder: 'e.g. 8' })} /></Field>
-                    <Field id="req-date" label="Expected tournament date" required error={show('date')}><input {...inputProps('date', { type: 'date', min: todayStr() })} /></Field>
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <Field id="req-fullName" label="Full name" required error={show('fullName')}><input {...inputProps('fullName', { type: 'text', autoComplete: 'name', placeholder: 'Your full name', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-organization" label="Organization / club name" required error={show('organization')}><input {...inputProps('organization', { type: 'text', autoComplete: 'organization', placeholder: 'e.g. your club or association', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-email" label="Email" required error={show('email')}><input {...inputProps('email', { type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'name@example.com', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-phone" label="Contact number" required error={show('phone')}><input {...inputProps('phone', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '+00 000 000 0000', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-tournament" label="Tournament name" required error={show('tournament')} className="sm:col-span-2"><input {...inputProps('tournament', { type: 'text', placeholder: 'Name of your tournament', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-teams" label="Number of teams" required error={show('teams')} hint="Between 2 and 10 teams."><input {...inputProps('teams', { type: 'number', min: 2, max: 10, inputMode: 'numeric', placeholder: 'e.g. 8', className: 'field !py-2.5 text-sm' })} /></Field>
+                    <Field id="req-date" label="Expected tournament date" required error={show('date')}><input {...inputProps('date', { type: 'date', min: todayStr(), className: 'field !py-2.5 text-sm' })} /></Field>
                   </div>
 
-                  <fieldset id="req-services" tabIndex={-1} className="mt-6" aria-describedby={describe('req-services', show('services'))} aria-invalid={show('services') ? 'true' : undefined}>
-                    <legend className="mb-2.5 text-sm font-semibold">Required services <span className="text-gold" aria-hidden="true">*</span><span className="sr-only"> (required, choose at least one)</span></legend>
-                    <div className="flex flex-wrap gap-2.5">
+                  <fieldset id="req-services" tabIndex={-1} className="mt-4" aria-describedby={describe('req-services', show('services'))} aria-invalid={show('services') ? 'true' : undefined}>
+                    <legend className="mb-2 text-sm font-semibold">Required services <span className="text-gold" aria-hidden="true">*</span><span className="sr-only"> (required, choose at least one)</span></legend>
+                    <div className="flex flex-wrap gap-2">
                       {SERVICES.map((s) => {
                         const on = v.services.includes(s);
                         return (
                           <button key={s} type="button" role="checkbox" aria-checked={on} onClick={() => { toggle(s); setTouched((t) => ({ ...t, services: true })); }}
-                            className={cn('inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all', on ? 'border-gold bg-gold/15 text-gold-soft' : 'border-white/15 bg-white/[0.04] text-white/80 hover:border-white/35')}>
-                            <AnimatePresence initial={false}>{on && <motion.span key="c" initial={{ width: 0, opacity: 0 }} animate={{ width: 14, opacity: 1 }} exit={{ width: 0, opacity: 0 }} className="overflow-hidden"><Check size={14} aria-hidden="true" /></motion.span>}</AnimatePresence>
+                            className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all', on ? 'border-gold bg-gold/15 text-gold-soft' : 'border-white/15 bg-white/[0.04] text-white/80 hover:border-white/35')}>
+                            <AnimatePresence initial={false}>{on && <motion.span key="c" initial={{ width: 0, opacity: 0 }} animate={{ width: 13, opacity: 1 }} exit={{ width: 0, opacity: 0 }} className="overflow-hidden"><Check size={13} aria-hidden="true" /></motion.span>}</AnimatePresence>
                             {s}
                           </button>
                         );
@@ -188,11 +188,11 @@ export default function RequestForm({ prefill, onClearPrefill }) {
                     {show('services') && <p id="req-services-err" role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-alarm"><AlertTriangle size={14} aria-hidden="true" />{errors.services}</p>}
                   </fieldset>
 
-                  <Field id="req-message" label="Additional message" error={show('message')} className="mt-6" hint={`${v.message.length}/1000`}>
-                    <textarea {...inputProps('message', { rows: 4, placeholder: 'Anything else we should know about your tournament or auction?' })} />
+                  <Field id="req-message" label="Additional message" error={show('message')} className="mt-4" hint={`${v.message.length}/1000`}>
+                    <textarea {...inputProps('message', { rows: 2, placeholder: 'Anything else we should know about your tournament or auction?', className: 'field !py-2.5 text-sm' })} />
                   </Field>
 
-                  <button type="submit" disabled={loading} className="btn btn-gold mt-8 w-full py-4 text-[15px] sm:w-auto sm:min-w-56">
+                  <button type="submit" disabled={loading} className="btn btn-gold mt-5 w-full py-3 text-sm sm:w-auto sm:min-w-52">
                     {loading ? (<><Loader2 size={18} className="animate-spin" aria-hidden="true" />Saving request…</>) : (<><Send size={17} aria-hidden="true" />Send request</>)}
                   </button>
                   <p className="sr-only" role="status">{loading ? 'Saving your request' : ''}</p>
