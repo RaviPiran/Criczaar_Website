@@ -19,17 +19,17 @@ export default function LiveAuction() {
   const done = s.phase === 'done';
 
   return (
-    <section id="live-auction" className="relative overflow-hidden bg-navy-900 py-24 sm:py-32" aria-labelledby="live-title">
+    <section id="live-auction" className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-navy-900 py-6 sm:py-8" aria-labelledby="live-title">
       <div className="mesh-vivid pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
       <PitchContourBg variant="cyan" className="pointer-events-none absolute inset-0 h-full w-full opacity-45" />
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <Heading id="live-title" title={<>Sit in the <span className="text-gold-grad">auctioneer’s chair</span></>} align="left"
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <Heading id="live-title" eyebrow="Interactive Stage" title={<>Sit in the <span className="text-gold-grad">auctioneer’s chair</span></>} align="left"
           sub="Interactive demo: tap any team to bid and watch the timer, purses, and hammer react." />
 
-        <Reveal className="mt-12">
-          <div ref={ref} className="glass relative overflow-hidden rounded-3xl">
-            <div className="relative z-40 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-navy-900 px-5 py-3">
+        <Reveal className="mt-5">
+          <div ref={ref} className="glass conic-glow relative overflow-hidden rounded-3xl">
+            <div className="relative z-40 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-navy-900 px-4 py-2.5">
               <div className="flex items-center gap-3">
                 <StatusPill phase={s.phase} paused={s.paused} />
                 <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs font-bold text-mute">Demonstration</span>
@@ -47,19 +47,19 @@ export default function LiveAuction() {
               </div>
             </div>
 
-            <div className="grid gap-6 p-5 lg:grid-cols-[300px_1fr_340px] lg:p-6">
-              <PlayerCard player={player} accent={leader?.color || '#F5A623'} lot={`Lot ${Math.min(s.idx + 1, total)} of ${total} · ${s.bids} ${s.bids === 1 ? 'bid' : 'bids'} so far`} />
+            <div className="grid gap-4 p-4 lg:grid-cols-[270px_1fr_310px] lg:p-5">
+              <PlayerCard compact player={player} accent={leader?.color || '#F5A623'} lot={`Lot ${Math.min(s.idx + 1, total)} of ${total} · ${s.bids} ${s.bids === 1 ? 'bid' : 'bids'} so far`} />
 
               {/* bid stage */}
-              <div className="flex flex-col justify-between gap-5">
-                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-gold/10 via-navy-950/40 to-volt/10 p-6 text-center">
-                  <div className="mb-3 flex justify-center sm:absolute sm:right-4 sm:top-4 sm:mb-0"><TimerRing time={s.time} size={92} /></div>
-                  <p className="text-sm font-semibold text-mute">Current highest bid</p>
-                  <div className="my-3 flex items-baseline justify-center gap-2">
-                    <BidNumber value={s.bid} className="text-[6.5rem] text-gold-grad sm:text-[8rem]" />
-                    <span className="text-lg font-bold text-mute">pts</span>
+              <div className="flex flex-col justify-between gap-3.5">
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-gold/10 via-navy-950/40 to-volt/10 p-4 text-center">
+                  <div className="mb-2 flex justify-center sm:absolute sm:right-3.5 sm:top-3.5 sm:mb-0"><TimerRing time={s.time} size={76} /></div>
+                  <p className="text-xs font-semibold text-mute">Current highest bid</p>
+                  <div className="my-2 flex items-baseline justify-center gap-2">
+                    <BidNumber value={s.bid} className="text-[4.8rem] text-gold-grad sm:text-[6rem]" />
+                    <span className="text-base font-bold text-mute">pts</span>
                   </div>
-                  <p className="min-h-6 text-base">
+                  <p className="min-h-5 text-sm">
                     {leader
                       ? <span className="font-bold" style={{ color: leader.color }}>{leader.name} is holding the bid</span>
                       : <span className="text-mute">No bids yet. Base price is {pts(player.base)} pts.</span>}
@@ -68,20 +68,20 @@ export default function LiveAuction() {
                 </div>
 
                 <div>
-                  <div className="mb-1.5 flex justify-between text-xs text-mute">
+                  <div className="mb-1 flex justify-between text-xs text-mute">
                     <span>Auction progress</span>
                     <span className="tabular-nums">{s.sold} sold · {s.unsold} unsold · {total} lots</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                     <motion.div className="h-full rounded-full bg-gradient-to-r from-gold to-volt" animate={{ width: `${progress}%` }} transition={{ duration: 0.6 }} />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-black/20 p-3" aria-live="polite" aria-label="Live feed">
-                  <p className="mb-1.5 px-1 text-xs font-bold">Live feed</p>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-2.5" aria-live="polite" aria-label="Live feed">
+                  <p className="mb-1 px-1 text-[11px] font-bold">Live feed</p>
                   <ul className="space-y-1 text-xs">
-                    {s.log.slice(0, 4).map((l, i) => (
-                      <li key={l.id} className={cn('truncate rounded-md px-2 py-1', i === 0 ? 'bg-white/10 text-white' : 'text-mute',
+                    {s.log.slice(0, 3).map((l, i) => (
+                      <li key={l.id} className={cn('truncate rounded-md px-2 py-0.5', i === 0 ? 'bg-white/10 text-white' : 'text-mute',
                         l.type === 'sold' && i === 0 && 'text-gold-soft', l.type === 'unsold' && i === 0 && 'text-alarm')}>{l.text}</li>
                     ))}
                   </ul>
@@ -89,8 +89,8 @@ export default function LiveAuction() {
               </div>
 
               {/* teams */}
-              <div className="space-y-3">
-                <p className="text-sm font-bold">Teams <span className="font-medium text-mute">· tap to bid {pts(next)} pts</span></p>
+              <div className="space-y-2">
+                <p className="text-xs font-bold">Teams <span className="font-medium text-mute">· tap to bid {pts(next)} pts</span></p>
                 {DEMO_TEAMS.map((t) => {
                   const lead = s.bidder === t.id;
                   const broke = s.purses[t.id] < next;
@@ -98,23 +98,23 @@ export default function LiveAuction() {
                   return (
                     <button
                       key={t.id} type="button" disabled={off} onClick={() => sim.bid(t.id)}
-                      className={cn('group relative w-full overflow-hidden rounded-2xl border p-3.5 text-left transition-all',
-                        lead ? 'border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.04] enabled:hover:-translate-y-0.5 enabled:hover:border-white/30 enabled:hover:bg-white/[0.08]',
+                      className={cn('group relative w-full overflow-hidden rounded-2xl border p-2.5 text-left transition-all',
+                        lead ? 'bid-pulse border-white/50 bg-white/10' : 'border-white/10 bg-white/[0.04] enabled:hover:-translate-y-0.5 enabled:hover:border-white/30 enabled:hover:bg-white/[0.08]',
                         'disabled:cursor-not-allowed', !lead && off && 'opacity-60')}
                       style={lead ? { boxShadow: `0 0 28px -6px ${t.color}` } : undefined}
                       aria-label={`${t.name}: ${lead ? 'holding the bid' : broke ? 'not enough purse' : `bid ${pts(next)} points`}`}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-display text-lg font-black text-navy-950" style={{ background: t.color }}>{t.short}</span>
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl font-display text-base font-black text-navy-950" style={{ background: t.color }}>{t.short}</span>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-bold">{t.name}</p>
                           <p className="text-[11px] tabular-nums text-mute">{pts(s.purses[t.id])} pts left · {s.squads[t.id].length} signed</p>
                         </div>
-                        <span className={cn('rounded-full px-3 py-1 text-xs font-extrabold', lead ? 'bg-white text-navy-950' : broke ? 'bg-white/10 text-mute' : 'bg-gold text-navy-950')}>
+                        <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-extrabold', lead ? 'bg-white text-navy-950' : broke ? 'bg-white/10 text-mute' : 'bg-gold text-navy-950')}>
                           {lead ? 'Holding' : broke ? 'No purse' : 'Bid'}
                         </span>
                       </div>
-                      <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/10">
+                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
                         <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${(s.purses[t.id] / DEMO_PURSE) * 100}%`, background: t.color }} />
                       </div>
                     </button>
@@ -148,7 +148,7 @@ export default function LiveAuction() {
             )}
           </div>
         </Reveal>
-        <p className="mt-4 text-center text-xs text-mute">Sample demo data only. Points are CRICZAAR’s in-app auction currency.</p>
+        <p className="mt-3 text-center text-xs text-mute">Sample demo data only. Points are CRICZAAR’s in-app auction currency.</p>
       </div>
     </section>
   );

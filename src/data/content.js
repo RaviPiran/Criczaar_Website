@@ -8,6 +8,7 @@ export const NAV = [
   { id: 'about', label: 'About' },
   { id: 'features', label: 'Features' },
   { id: 'how-it-works', label: 'How It Works' },
+  { id: 'live-auction', label: 'Live Demo' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -15,9 +16,9 @@ export const NAV = [
 /* ─────────── Contact details: leave empty until you have real ones ───────────
    Empty values render as clearly-marked placeholders. Fill in to go live.      */
 export const CONTACT = {
-  email: '',
-  phone: '',
-  location: '',
+  email: 'Criczaarofficial@gmail.com',
+  phone: '0781415356',
+  location: 'Jaffna, Sri Lanka',
   socials: [
     { name: 'Facebook', url: '' },
     { name: 'Instagram', url: '' },
@@ -70,38 +71,51 @@ export const STATS = [
   { value: 4, suffix: '', label: 'live synced screens' },
 ];
 
-/* ───────────────────────── Pricing (PLACEHOLDERS) ───────────────────────────
-   Edit freely: names, price text, note and items are all configurable here.
-   `tbc: true` marks a line that is a placeholder and not yet a committed offer. */
-export const PRICING_NOTE = 'Placeholder pricing — final packages and rates are coming soon.';
+/* ───────────────────────── Pricing ────────────────────────────────────────── */
+export const PRICING_NOTE = '';
 export const PLANS = [
-  { id: 'starter', name: 'Starter', blurb: 'For a single club auction.',
-    price: 'XXX', unit: 'per tournament', featured: false,
+  { id: 'starter', name: 'Starter', tag: 'Entry package',
+    blurb: 'For small cricket clubs and single auctions',
+    originalPrice: 'Rs. 9,900', price: 'Rs. 7,920', offer: '20% OFF', unit: 'per tournament', featured: false,
     items: [
-      { t: 'One tournament auction' },
-      { t: 'Up to X teams', tbc: true },
-      { t: 'Player registration link' },
+      { t: '1 tournament auction' },
+      { t: 'Up to 6 teams' },
+      { t: 'Up to 100 players' },
+      { t: 'Live player auction and bidding' },
+      { t: 'Player and team management' },
       { t: 'Public live spectator page' },
-      { t: 'Results and squad cards' },
+      { t: 'Auction results and squad cards' },
+      { t: 'Standard support' },
     ] },
-  { id: 'professional', name: 'Professional', blurb: 'For leagues that want the full stage.',
-    price: 'XXX', unit: 'per tournament', featured: true,
+  { id: 'professional', name: 'Professional', tag: 'Recommended · Most popular',
+    blurb: 'For leagues and professional tournament organisers',
+    originalPrice: 'Rs. 12,900', price: 'Rs. 10,320', offer: '20% OFF', unit: 'per tournament', featured: true,
     items: [
+      { t: '1 tournament auction' },
+      { t: 'Up to 10 teams' },
+      { t: 'Up to 300 players' },
       { t: 'Everything in Starter' },
-      { t: 'Up to X teams and X auctions', tbc: true },
-      { t: 'Private team bidding links and codes' },
+      { t: 'Private team bidding links and access codes' },
       { t: 'Projector display screen' },
-      { t: 'Retentions and second round' },
+      { t: 'Online player registration requests' },
+      { t: 'Player approval management' },
+      { t: 'Player retention and second auction round' },
       { t: 'Player logbook PDF' },
+      { t: 'Team squad posters' },
+      { t: 'Priority event-day support' },
     ] },
-  { id: 'enterprise', name: 'Enterprise', blurb: 'For associations running many events.',
-    price: 'Custom', unit: 'talk to us', featured: false,
+  { id: 'enterprise', name: 'Enterprise', tag: 'Custom solution',
+    blurb: 'For cricket associations and large tournament organisers',
+    originalPrice: 'Rs. 20,900', price: 'From Rs. 16,720', offer: '20% OFF', unit: 'custom package', featured: false,
     items: [
-      { t: 'Everything in Professional' },
-      { t: 'Multiple tournaments' },
-      { t: 'Onboarding and training', tbc: true },
-      { t: 'Custom branding', tbc: true },
-      { t: 'Priority support', tbc: true },
+      { t: 'Multiple tournament management' },
+      { t: 'Custom team and auction configurations' },
+      { t: 'Advanced event setup' },
+      { t: 'Custom branding options' },
+      { t: 'Dedicated onboarding and training' },
+      { t: 'Priority technical support' },
+      { t: 'Custom feature requirements' },
+      { t: 'Dedicated event assistance' },
     ] },
 ];
 

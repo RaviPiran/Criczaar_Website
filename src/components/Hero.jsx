@@ -84,11 +84,18 @@ export default function Hero({ onExplore, onDemo }) {
             Run pro-grade live cricket auctions with real-time bidding, smart purses, and instant squads.
           </motion.p>
 
-          <motion.div className="mt-9 flex flex-wrap items-center gap-4"
+          <motion.div className="mt-8 flex flex-wrap items-center gap-4"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.7 }}>
             <button type="button" onClick={onExplore} className="btn btn-gold px-7 py-3.5 text-[15px]"><ArrowDown size={17} aria-hidden="true" />Explore Platform</button>
             <button type="button" onClick={onDemo} className="btn btn-ghost px-7 py-3.5 text-[15px]"><Gavel size={17} aria-hidden="true" />Request a Demo</button>
           </motion.div>
+
+          <motion.ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-semibold text-mute"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.95, duration: 0.7 }}>
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />4 Synced Screens</li>
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />Up to 10 Teams</li>
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-sold" aria-hidden="true" />Instant Squad Cards</li>
+          </motion.ul>
         </div>
 
         <motion.div

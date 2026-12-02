@@ -19,9 +19,17 @@ export function Reveal({ children, className, delay = 0, y = 24, as = 'div' }) {
 }
 
 /* Section heading: headline wipes in from a masked line. */
-export function Heading({ id, title, sub, align = 'center', className }) {
+export function Heading({ id, eyebrow, title, sub, align = 'center', className }) {
   return (
     <div className={cn('max-w-3xl', align === 'center' ? 'mx-auto text-center' : 'text-left', className)}>
+      {eyebrow && (
+        <Reveal y={10}>
+          <span className="eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+            {eyebrow}
+          </span>
+        </Reveal>
+      )}
       <motion.div
         className="overflow-hidden pb-1"
         initial="hidden" whileInView="show"
@@ -29,7 +37,7 @@ export function Heading({ id, title, sub, align = 'center', className }) {
       >
         <motion.h2
           id={id}
-          className="h-display text-[clamp(2.2rem,4.6vw,3.8rem)]"
+          className="h-display text-[clamp(2.25rem,4.6vw,3.85rem)]"
           variants={{ hidden: { y: '105%' }, show: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
         >
           {title}
@@ -37,7 +45,7 @@ export function Heading({ id, title, sub, align = 'center', className }) {
       </motion.div>
       {sub && (
         <Reveal delay={0.12}>
-          <p className="mt-3 text-sm leading-relaxed text-mute sm:text-base">{sub}</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-mute sm:text-base">{sub}</p>
         </Reveal>
       )}
     </div>

@@ -166,7 +166,7 @@ export default function Features() {
       </div>
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-cyan/50 via-gold/60 to-violet/50" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <Heading id="features-title" title={<>Built for the <span className="text-gold-grad">auction hall</span></>}
+        <Heading id="features-title" eyebrow="Capabilities" title={<>Built for the <span className="text-gold-grad">auction hall</span></>}
           sub="Everything you need from player registration to the final squad card." />
         <ul className="mt-7 grid gap-3.5 lg:grid-cols-12">
           {FEATURES.map((f, i) => <Card key={f.id} f={f} i={i} />)}

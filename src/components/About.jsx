@@ -28,6 +28,7 @@ export default function About() {
         <div>
           <Heading
             id="about-title"
+            eyebrow="Why CRICZAAR"
             align="left"
             title={<>One screen for the <span className="text-spectrum-grad">whole auction</span></>}
           />
